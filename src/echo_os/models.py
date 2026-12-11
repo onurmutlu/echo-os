@@ -1,8 +1,12 @@
 from __future__ import annotations
-from datetime import datetime
+from datetime import datetime, timezone
 from typing import Optional
 from enum import Enum
 from sqlmodel import SQLModel, Field
+
+
+def utcnow() -> datetime:
+    return datetime.now(timezone.utc)
 
 
 class ProjectStatus(str, Enum):
@@ -29,7 +33,7 @@ class EchoLog(SQLModel, table=True):
     code: str = Field(index=True)
     title: str
     content: str
-    created_at: datetime = Field(default_factory=datetime.utcnow)
+    created_at: datetime = Field(default_factory=utcnow)
 
 
 class Project(SQLModel, table=True):
@@ -37,7 +41,7 @@ class Project(SQLModel, table=True):
     name: str = Field(index=True)
     vision: str = ""
     status: ProjectStatus = Field(default=ProjectStatus.active)
-    created_at: datetime = Field(default_factory=datetime.utcnow)
+    created_at: datetime = Field(default_factory=utcnow)
 
 
 class Task(SQLModel, table=True):
@@ -48,7 +52,7 @@ class Task(SQLModel, table=True):
     status: TaskStatus = Field(default=TaskStatus.todo)
     priority: Priority = Field(default=Priority.med)
     due: Optional[datetime] = None
-    created_at: datetime = Field(default_factory=datetime.utcnow)
+    created_at: datetime = Field(default_factory=utcnow)
 
 
 class Artifact(SQLModel, table=True):
@@ -57,4 +61,4 @@ class Artifact(SQLModel, table=True):
     kind: str
     path: str
     meta: str = ""
-    created_at: datetime = Field(default_factory=datetime.utcnow)
+    created_at: datetime = Field(default_factory=utcnow)
