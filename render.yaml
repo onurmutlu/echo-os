@@ -1,0 +1,20 @@
+# Render Blueprint — https://render.com/docs/blueprint-spec
+services:
+  - type: web
+    name: echo-os
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: OPENAI_API_KEY
+        sync: false          # entered by you in the Render dashboard
+      - key: ECHO_API_TOKEN
+        generateValue: true  # Render creates a random secret; send it as X-API-Key
+      - key: ECHO_MODEL
+        value: gpt-4o-mini
+      - key: ECHO_ENV
+        value: prod
+      - key: ECHO_DB
+        value: /app/echo.db  # free plan disk is ephemeral: wiped on each deploy/restart
