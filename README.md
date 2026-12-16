@@ -366,3 +366,9 @@ echo-os batch "Lighthouse Keeper Story" prompts/lighthouse_story.csv --adapter o
 ```
 
 **ECHO.OS v4 — Where stories evolve, resonate, and create their own frequency signatures.** 🌐✨
+
+## 2027 documentation review
+
+Experimental local-first creative workflow. External model calls may incur charges. Keep API keys outside version control and verify adapters, data handling and reproducibility before production.
+
+Review scope: README documentation only; full source audit and build/test execution remain pending.
